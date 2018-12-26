@@ -28,16 +28,16 @@ trx_total 1
 ```
 
 # GET /ddl/failed
-Get failed ddl statement for current. If dolphinbeat failed to replay DDL in binlog, user can request this HTTP API to debug.
+Get failed ddl statement and reason for current. If dolphinbeat failed to replay DDL in binlog, user can request this HTTP API to debug.
 
 Example:
 ```
 curl 127.0.0.1:8080/ddl/failed
 {
-    "db": "", 
-    "reason": "", 
-    "statement": "", 
-    "tips": "You can try 'curl .../ddl/exec  --data-urlencode \"statement=...\"' to fix, and then 'curl .../ddl/retry' to tell me to retry"
+    "db": "test1", 
+    "reason": "Error 1146: Table 'test1.ti2' doesn't exist", 
+    "statement": "alter table test1.ti2 add column e int", 
+    "tips": "You can try 'curl .../ddl/exec  --data-urlencode 'statement=...' ' to fix, and then 'curl .../ddl/retry' to tell me to retry"
 }
 ```
 # POST /ddl/exec
@@ -45,8 +45,9 @@ Tell dolphinbeat to execute a ddl statment. User can request this HTTP API to fi
 
 Example:
 ```
-curl --data-urlencode "statement=drop table test1.ti1"  127.0.0.1:8080/ddl/exec
+curl --data-urlencode "statement=create table test1.ti2 (id int)"  127.0.0.1:8080/ddl/exec
 ```
+
 
 # GET /ddl/retry
 Tell dolphinbeat to retry a failed ddl.
